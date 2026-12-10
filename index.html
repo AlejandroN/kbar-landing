@@ -3,521 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>K-BAR</title>
-  <meta name="description" content="K-BAR: el carrito de snacks que convierte cualquier evento en una fiesta. Bodas, cumpleaños, eventos corporativos y más.">
+  <title>K-BAR · Snack bar para eventos</title>
+  <meta name="description" content="K-BAR es el carrito de snacks que convierte cualquier evento en fiesta: palomitas, dulces, esquites y bebidas servidos donde tú quieras.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --pink: #ff2e7e;
-      --orange: #ff8a00;
-      --yellow: #ffd23f;
-      --purple: #6c2bd9;
-      --dark: #1a1033;
-      --text: #2b2340;
-      --muted: #6b6480;
-      --bg: #fffaf3;
-      --card: #ffffff;
-      --radius: 22px;
-      --shadow: 0 12px 40px rgba(26, 16, 51, 0.10);
-    }
-
+    /* K-BAR: feria y algodón de azúcar. Letra gorda y redonda, rayas de toldo y colores de dulce */
+    :root { --crema: #fff7ec; --rosa: #ff2e88; --morado: #5b21d6; --cielo: #22c3ee; --amarillo: #ffd23f; --menta: #3ddc97; --tinta: #22103d; --gris: #6e5f80; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .logo { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.1; }
+    body { font-family: 'Nunito', system-ui, sans-serif; color: var(--tinta); background: var(--crema); line-height: 1.55; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, 100% - 32px); margin-inline: auto; }
+    .caja { width: min(1180px, 100% - 40px); margin-inline: auto; }
+    .gorda { font-family: 'Bagel Fat One', 'Nunito', sans-serif; font-weight: 400; line-height: .95; letter-spacing: -.01em; }
+    .toldo { height: 34px; background: repeating-linear-gradient(90deg, var(--rosa) 0 44px, var(--crema) 44px 88px); -webkit-mask: radial-gradient(circle 22px at 22px 0, #000 98%, transparent) 0 0 / 44px 34px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 12px no-repeat; mask: radial-gradient(circle 22px at 22px 0, #000 98%, transparent) 0 0 / 44px 34px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% 12px no-repeat; }
 
-    /* ---------- Botones ---------- */
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 14px 28px; border-radius: 999px; font-weight: 600;
-      border: none; cursor: pointer; font-size: 1rem;
-      transition: transform .2s, box-shadow .2s;
-    }
-    .btn:hover { transform: translateY(-3px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--pink), var(--orange));
-      color: #fff; box-shadow: 0 10px 25px rgba(255, 46, 126, .35);
-    }
-    .btn-outline { background: #fff; color: var(--dark); border: 2px solid var(--dark); }
+    nav { position: sticky; top: 0; z-index: 50; background: var(--crema); }
+    .nav-in { display: flex; align-items: center; gap: 28px; height: 74px; }
+    .logo { font-family: 'Bagel Fat One'; font-size: 2rem; color: var(--morado); margin-right: auto; letter-spacing: -.02em; }
+    .logo span { color: var(--rosa); }
+    .links { display: flex; gap: 24px; list-style: none; font-weight: 800; }
+    .links a:hover { color: var(--rosa); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 900; font-size: 1rem; border: 3px solid var(--tinta); transition: transform .2s, box-shadow .2s; cursor: pointer; font-family: inherit; }
+    .btn:hover { transform: translateY(-3px) rotate(-1.5deg); }
+    .btn-rosa { background: var(--rosa); color: #fff; box-shadow: 0 6px 0 var(--tinta); }
+    .btn-blanco { background: #fff; box-shadow: 0 6px 0 var(--tinta); }
+    .menu-btn { display: none; background: var(--amarillo); border: 3px solid var(--tinta); border-radius: 12px; font: 900 .9rem 'Nunito'; padding: 6px 12px; cursor: pointer; }
 
-    /* ---------- Navbar ---------- */
-    nav {
-      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
-      background: rgba(255, 250, 243, .85); backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(26, 16, 51, .06);
-    }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-    .logo { font-size: 1.8rem; font-weight: 800; color: var(--dark); }
-    .logo span { color: var(--pink); }
-    .nav-links { display: flex; gap: 32px; list-style: none; font-weight: 500; }
-    .nav-links a:hover { color: var(--pink); }
-    .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--dark); }
+    /* portada */
+    .portada { position: relative; overflow: hidden; padding: 50px 0 120px; background: radial-gradient(70% 60% at 80% 40%, rgba(34, 195, 238, .22), transparent 70%), radial-gradient(50% 50% at 10% 90%, rgba(255, 46, 136, .14), transparent 70%); }
+    .portada .caja { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+    .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--amarillo); border: 3px solid var(--tinta); border-radius: 999px; padding: 6px 16px; font-weight: 900; font-size: .9rem; transform: rotate(-2deg); }
+    .portada h1 { font-size: clamp(3.4rem, 8vw, 7rem); margin: 22px 0 22px; color: var(--tinta); }
+    .portada h1 .r { color: var(--rosa); display: inline-block; transform: rotate(-4deg); text-shadow: 4px 4px 0 var(--amarillo); }
+    .portada h1 .m { color: var(--morado); }
+    .portada p { font-size: 1.15rem; max-width: 46ch; color: var(--gris); font-weight: 600; margin-bottom: 30px; }
+    .acciones { display: flex; gap: 14px; flex-wrap: wrap; }
+    .cifras { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+    .cifras div { background: #fff; border: 3px solid var(--tinta); border-radius: 20px; padding: 12px 18px; }
+    .cifras div:nth-child(2) { transform: rotate(2deg); background: var(--cielo); }
+    .cifras div:nth-child(3) { transform: rotate(-2deg); background: var(--menta); }
+    .cifras b { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 1.8rem; display: block; line-height: 1; }
+    .cifras span { font-size: .85rem; font-weight: 800; }
+    .escena { position: relative; }
+    .escena svg.carrito { width: 100%; height: auto; display: block; animation: rueda 3.2s ease-in-out infinite; }
+    @keyframes rueda { 50% { transform: translateY(-10px) rotate(-1deg); } }
+    .burbuja { position: absolute; font-family: 'Bagel Fat One'; padding: 10px 16px; border-radius: 18px; border: 3px solid var(--tinta); background: #fff; font-size: 1.1rem; }
+    .burbuja.b1 { top: 6%; left: -4%; transform: rotate(-8deg); background: var(--amarillo); }
+    .burbuja.b2 { bottom: 12%; right: -2%; transform: rotate(6deg); background: var(--rosa); color: #fff; }
 
-    /* ---------- Hero ---------- */
-    .hero { position: relative; padding: 80px 0 100px; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 210, 63, .45), transparent 70%);
-      top: -200px; right: -150px; z-index: -1;
-    }
-    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-    .badge {
-      display: inline-block; background: #fff; padding: 8px 16px; border-radius: 999px;
-      font-weight: 600; font-size: .9rem; box-shadow: var(--shadow); margin-bottom: 24px;
-    }
-    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); color: var(--dark); margin-bottom: 20px; }
-    .hero h1 .grad {
-      background: linear-gradient(135deg, var(--pink), var(--orange));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 500px; margin-bottom: 32px; }
-    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-stats { display: flex; gap: 36px; margin-top: 44px; flex-wrap: wrap; }
-    .hero-stats strong { display: block; font-family: 'Bricolage Grotesque'; font-size: 2rem; color: var(--purple); }
-    .hero-stats span { font-size: .9rem; color: var(--muted); }
+    .cinta { background: var(--morado); color: #fff; padding: 18px 0; overflow: hidden; transform: rotate(-1.5deg); margin: -30px -20px 0; border-block: 3px solid var(--tinta); position: relative; z-index: 2; }
+    .cinta div { display: flex; gap: 40px; width: max-content; animation: corre 24s linear infinite; font-family: 'Bagel Fat One'; font-size: 1.6rem; white-space: nowrap; }
+    .cinta span::after { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--amarillo); margin-left: 40px; vertical-align: middle; }
+    @keyframes corre { to { transform: translateX(-50%); } }
 
-    /* Ilustración del carrito */
-    .hero-visual { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-    .cart-blob {
-      width: 85%; aspect-ratio: 1; border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%;
-      background: linear-gradient(135deg, var(--pink), var(--purple));
-      display: grid; place-items: center; box-shadow: 0 30px 60px rgba(108, 43, 217, .35);
-      animation: morph 8s ease-in-out infinite;
-    }
-    .cart-emoji { font-size: clamp(7rem, 16vw, 11rem); filter: drop-shadow(0 12px 20px rgba(0,0,0,.25)); }
-    .float {
-      position: absolute; font-size: 3rem; background: #fff; width: 80px; height: 80px;
-      border-radius: 24px; display: grid; place-items: center; box-shadow: var(--shadow);
-      animation: floaty 4s ease-in-out infinite;
-    }
-    .f1 { top: 6%; left: 4%; }
-    .f2 { top: 12%; right: 2%; animation-delay: .8s; }
-    .f3 { bottom: 10%; left: 0; animation-delay: 1.6s; }
-    .f4 { bottom: 4%; right: 10%; animation-delay: 2.4s; }
-    @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
-    @keyframes morph {
-      0%,100% { border-radius: 46% 54% 40% 60% / 55% 45% 55% 45%; }
-      50% { border-radius: 58% 42% 55% 45% / 42% 58% 42% 58%; }
-    }
+    section { padding: 110px 0; }
+    .cabeza { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+    .cabeza small { display: inline-block; font-weight: 900; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); margin-bottom: 10px; }
+    .cabeza h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+    .cabeza p { color: var(--gris); font-weight: 600; margin-top: 14px; font-size: 1.08rem; }
 
-    /* ---------- Marquee ---------- */
-    .marquee { background: var(--dark); color: var(--yellow); padding: 18px 0; overflow: hidden; transform: rotate(-1.5deg); margin: 0 -20px; }
-    .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 25s linear infinite; font-family: 'Bricolage Grotesque'; font-size: 1.4rem; font-weight: 700; }
-    @keyframes scroll { to { transform: translateX(-50%); } }
+    .ventajas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .ventaja { border: 3px solid var(--tinta); border-radius: 28px; padding: 28px 24px; background: #fff; transition: transform .25s; }
+    .ventaja:hover { transform: translateY(-8px) rotate(-1deg); }
+    .ventaja:nth-child(1) { background: #ffe1ef; } .ventaja:nth-child(2) { background: #dff6fd; } .ventaja:nth-child(3) { background: #fff3c4; } .ventaja:nth-child(4) { background: #dcfaeb; }
+    .ico { width: 58px; height: 58px; border-radius: 18px; border: 3px solid var(--tinta); display: grid; place-items: center; background: #fff; margin-bottom: 18px; }
+    .ico svg { width: 30px; height: 30px; }
+    .ventaja h3 { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 1.5rem; margin-bottom: 6px; }
+    .ventaja p { color: var(--gris); font-weight: 600; }
 
-    /* ---------- Secciones ---------- */
-    section { padding: 100px 0; }
-    .section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
-    .eyebrow { color: var(--pink); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; }
-    .section-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--dark); margin: 10px 0 14px; }
-    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    .eventos { background: var(--tinta); color: #fff; border-radius: 48px; margin: 0 20px; }
+    .eventos .cabeza p { color: #c9bde0; }
+    .eventos .cabeza small { color: var(--amarillo); }
+    .tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .tipo { border-radius: 26px; padding: 30px 24px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; color: var(--tinta); border: 3px solid #fff; }
+    .tipo:nth-child(1) { background: var(--rosa); color: #fff; } .tipo:nth-child(2) { background: var(--amarillo); } .tipo:nth-child(3) { background: var(--cielo); } .tipo:nth-child(4) { background: var(--menta); }
+    .tipo b { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 2rem; line-height: 1; }
+    .tipo span { font-weight: 700; margin-top: 6px; }
+    .tipo i { position: absolute; top: -20px; right: -20px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
 
-    .grid { display: grid; gap: 24px; }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .menu-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .antojo { text-align: center; }
+    .antojo .plato { aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--tinta); display: grid; place-items: center; margin-bottom: 12px; transition: transform .3s; }
+    .antojo:hover .plato { transform: rotate(-10deg) scale(1.06); }
+    .antojo .plato svg { width: 54%; height: 54%; }
+    .antojo b { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 1.3rem; }
 
-    .card {
-      background: var(--card); border-radius: var(--radius); padding: 32px 28px;
-      box-shadow: var(--shadow); transition: transform .25s;
-    }
-    .card:hover { transform: translateY(-6px); }
-    .card .icon {
-      width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
-      font-size: 2rem; margin-bottom: 20px;
-    }
-    .card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--dark); }
-    .card p { color: var(--muted); font-size: .97rem; }
-    .bg-pink { background: #ffe1ec; } .bg-orange { background: #ffe9cc; }
-    .bg-yellow { background: #fff4c7; } .bg-purple { background: #ece2ff; }
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: p; }
+    .paso { border: 3px dashed var(--morado); border-radius: 28px; padding: 30px; counter-increment: p; position: relative; }
+    .paso::before { content: counter(p); position: absolute; top: -26px; left: 26px; width: 52px; height: 52px; border-radius: 50%; background: var(--morado); color: #fff; font-family: 'Bagel Fat One'; font-size: 1.6rem; display: grid; place-items: center; border: 3px solid var(--tinta); }
+    .paso h3 { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 1.6rem; margin: 14px 0 6px; }
+    .paso p { color: var(--gris); font-weight: 600; }
 
-    /* Eventos */
-    .events { background: var(--dark); color: #fff; border-radius: 40px; margin: 0 16px; }
-    .events .section-head h2 { color: #fff; }
-    .events .section-head p { color: #c9c2dd; }
-    .event {
-      border-radius: var(--radius); padding: 36px 28px; min-height: 220px;
-      display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden;
-      transition: transform .25s;
-    }
-    .event:hover { transform: scale(1.03); }
-    .event .big { position: absolute; top: 18px; right: 20px; font-size: 4rem; opacity: .9; }
-    .event h3 { font-size: 1.5rem; margin-bottom: 6px; }
-    .event p { font-size: .95rem; opacity: .9; }
-    .e1 { background: linear-gradient(135deg, #ff2e7e, #ff6aa5); }
-    .e2 { background: linear-gradient(135deg, #ff8a00, #ffb347); }
-    .e3 { background: linear-gradient(135deg, #6c2bd9, #9b6bff); }
-    .e4 { background: linear-gradient(135deg, #00b894, #4ee0b8); }
+    .paquetes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+    .paquete { border: 3px solid var(--tinta); border-radius: 32px; padding: 34px 28px; background: #fff; display: flex; flex-direction: column; box-shadow: 0 8px 0 var(--tinta); }
+    .paquete.estrella { background: var(--morado); color: #fff; transform: translateY(-16px) rotate(-1deg); box-shadow: 0 8px 0 var(--rosa); }
+    .paquete .tag { align-self: flex-start; background: var(--amarillo); color: var(--tinta); border: 3px solid var(--tinta); border-radius: 999px; padding: 3px 14px; font-weight: 900; font-size: .8rem; margin-bottom: 14px; }
+    .paquete h3 { font-family: 'Bagel Fat One'; font-weight: 400; font-size: 2.4rem; line-height: 1; }
+    .paquete .sub { font-weight: 700; opacity: .75; margin: 6px 0 18px; }
+    .paquete ul { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; flex: 1; font-weight: 700; }
+    .paquete li { padding-left: 30px; position: relative; }
+    .paquete li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--menta); border: 2.5px solid var(--tinta); }
+    .paquete.estrella li::before { background: var(--amarillo); border-color: #fff; }
+    .paquete.estrella .btn { background: var(--amarillo); color: var(--tinta); }
 
-    /* Menú */
-    .menu-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-    .menu-item {
-      background: #fff; border-radius: var(--radius); padding: 28px 12px; text-align: center;
-      box-shadow: var(--shadow); transition: transform .25s;
-    }
-    .menu-item:hover { transform: rotate(-3deg) scale(1.05); }
-    .menu-item div { font-size: 3rem; margin-bottom: 10px; }
-    .menu-item strong { font-family: 'Bricolage Grotesque'; font-size: 1.05rem; color: var(--dark); }
+    .opiniones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .opinion { background: #fff; border: 3px solid var(--tinta); border-radius: 28px 28px 28px 6px; padding: 28px; position: relative; }
+    .opinion:nth-child(2) { border-radius: 28px 28px 6px 28px; transform: translateY(22px); }
+    .opinion .estrellas { color: var(--rosa); letter-spacing: 3px; font-size: 1.1rem; }
+    .opinion p { font-weight: 700; font-size: 1.12rem; margin: 10px 0 18px; }
+    .opinion span { font-weight: 800; color: var(--gris); font-size: .9rem; }
 
-    /* Pasos */
-    .steps { counter-reset: step; }
-    .step { position: relative; padding-top: 56px; }
-    .step::before {
-      counter-increment: step; content: counter(step);
-      position: absolute; top: 0; left: 28px; width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff;
-      display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-size: 1.5rem; font-weight: 800;
-      transform: translateY(-50%); box-shadow: 0 8px 20px rgba(255, 46, 126, .35);
-    }
-    .step .card { padding-top: 44px; height: 100%; }
+    .contacto { background: var(--rosa); color: #fff; border-radius: 48px; margin: 0 20px 30px; }
+    .contacto .caja { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .contacto h2 { font-size: clamp(2.8rem, 6vw, 5rem); text-shadow: 4px 4px 0 var(--tinta); }
+    .contacto p { font-weight: 700; font-size: 1.1rem; margin: 18px 0 24px; }
+    .contacto ul { list-style: none; display: grid; gap: 8px; font-weight: 800; }
+    form { background: #fff; color: var(--tinta); border: 3px solid var(--tinta); border-radius: 30px; padding: 30px; display: grid; gap: 12px; box-shadow: 0 10px 0 var(--tinta); }
+    input, select, textarea { width: 100%; font: 700 1rem 'Nunito'; padding: 14px 16px; border: 2.5px solid var(--tinta); border-radius: 16px; background: var(--crema); color: var(--tinta); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--morado); box-shadow: 0 0 0 4px rgba(91, 33, 214, .2); }
+    #formMsg { display: none; font-weight: 800; color: var(--morado); }
 
-    /* Paquetes */
-    .plan { display: flex; flex-direction: column; text-align: left; }
-    .plan h3 { font-size: 1.6rem; }
-    .plan .tag { color: var(--muted); margin-bottom: 20px; }
-    .plan ul { list-style: none; margin-bottom: 28px; flex: 1; }
-    .plan li { padding: 8px 0; border-bottom: 1px dashed #eee; }
-    .plan li::before { content: "✓"; color: var(--pink); font-weight: 700; margin-right: 10px; }
-    .plan .btn { justify-content: center; }
-    .plan.featured { background: var(--dark); color: #fff; transform: scale(1.04); position: relative; }
-    .plan.featured:hover { transform: scale(1.04) translateY(-6px); }
-    .plan.featured h3 { color: #fff; }
-    .plan.featured .tag { color: #c9c2dd; }
-    .plan.featured li { border-color: rgba(255,255,255,.12); }
-    .plan.featured li::before { color: var(--yellow); }
-    .ribbon {
-      position: absolute; top: -14px; right: 24px; background: var(--yellow); color: var(--dark);
-      font-weight: 700; font-size: .8rem; padding: 6px 14px; border-radius: 999px;
-    }
+    footer { padding: 50px 0 40px; text-align: center; }
+    footer .logo { font-size: 3rem; display: inline-block; }
+    footer p { color: var(--gris); font-weight: 700; margin-top: 6px; }
 
-    /* Testimonios */
-    .testimonial p { font-size: 1.05rem; color: var(--text); margin-bottom: 20px; }
-    .stars { color: var(--orange); font-size: 1.2rem; margin-bottom: 12px; }
-    .who { display: flex; align-items: center; gap: 12px; }
-    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; }
-    .who strong { display: block; color: var(--dark); }
-    .who span { font-size: .85rem; color: var(--muted); }
+    .wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: #25d366; display: grid; place-items: center; border: 3px solid var(--tinta); box-shadow: 0 5px 0 var(--tinta); }
+    .wa svg { width: 28px; height: 28px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--morado); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-    /* Contacto */
-    .cta-box {
-      background: linear-gradient(135deg, var(--pink), var(--orange));
-      border-radius: 40px; padding: 64px 48px; color: #fff;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
-    }
-    .cta-box h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 16px; }
-    .cta-box > div > p { opacity: .95; font-size: 1.1rem; margin-bottom: 24px; }
-    .contact-list { list-style: none; display: grid; gap: 10px; font-weight: 500; }
-    form { background: #fff; border-radius: var(--radius); padding: 32px; display: grid; gap: 14px; color: var(--text); }
-    form input, form select, form textarea {
-      width: 100%; padding: 14px 16px; border: 2px solid #f0eaf5; border-radius: 14px;
-      font: inherit; background: #fdfbff; transition: border-color .2s;
-    }
-    form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--pink); }
-    form .btn { justify-content: center; width: 100%; }
-    .form-msg { display: none; text-align: center; color: #00a37a; font-weight: 600; }
-
-    /* Footer */
-    footer { padding: 48px 0; text-align: center; color: var(--muted); }
-    footer .logo { font-size: 2.2rem; margin-bottom: 8px; display: inline-block; }
-    .socials { display: flex; justify-content: center; gap: 14px; margin: 20px 0; }
-    .socials a {
-      width: 46px; height: 46px; border-radius: 50%; background: #fff; box-shadow: var(--shadow);
-      display: grid; place-items: center; font-size: 1.3rem; transition: transform .2s;
-    }
-    .socials a:hover { transform: translateY(-4px); }
-
-    /* Botón flotante WhatsApp */
-    .whatsapp {
-      position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); right: 22px; z-index: 60; width: 60px; height: 60px; border-radius: 50%;
-      background: #25d366; color: #fff; display: grid; place-items: center; font-size: 1.8rem;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, .45); animation: pulse 2.2s infinite;
-    }
-    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
-    /* Animación al hacer scroll */
-    .reveal { animation: rise .7s ease-out both; }
-    @keyframes rise { from { transform: translateY(24px); } to { transform: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      html { scroll-behavior: auto; }
-    }
-    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
-
-    /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
-      .hero-grid, .cta-box { grid-template-columns: 1fr; }
-      .hero-visual { max-width: 420px; margin: 0 auto; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr; }
+      .portada .caja, .contacto .caja { grid-template-columns: 1fr; }
+      .escena { max-width: 460px; margin: 0 auto; }
+      .ventajas, .tipos { grid-template-columns: 1fr 1fr; }
       .menu-grid { grid-template-columns: repeat(3, 1fr); }
-      .plan.featured, .plan.featured:hover { transform: none; }
-      .steps { gap: 48px; }
+      .pasos, .paquetes, .opiniones { grid-template-columns: 1fr; gap: 40px; }
+      .paquete.estrella, .opinion:nth-child(2) { transform: none; }
     }
     @media (max-width: 720px) {
-      .menu-toggle { display: block; }
-      .nav-links {
-        position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0;
-        background: var(--bg); padding: 8px 16px 20px; box-shadow: var(--shadow); display: none;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links li a { display: block; padding: 12px 0; }
-      .nav-inner .btn { display: none; }
-      section { padding: 72px 0; }
-      .grid-4 { grid-template-columns: 1fr; }
-      .menu-grid { grid-template-columns: repeat(2, 1fr); }
-      .cta-box { padding: 40px 20px; border-radius: 28px; }
-      .events { border-radius: 28px; margin: 0 8px; }
-      .float { width: 60px; height: 60px; font-size: 2.2rem; border-radius: 18px; }
+      .menu-btn { display: block; }
+      .links { position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--crema); padding: 8px 20px 18px; display: none; border-bottom: 3px solid var(--tinta); }
+      .links.open { display: flex; }
+      .links a { display: block; padding: 12px 0; }
+      .nav-in > .btn { display: none; }
+      section { padding: 80px 0; }
+      .eventos, .contacto { margin: 0 10px; border-radius: 32px; }
+      .tipos { grid-template-columns: 1fr; }
+      .tipo { min-height: 150px; }
+      form { padding: 22px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav>
-    <div class="container nav-inner">
+    <div class="caja nav-in">
       <a href="#" class="logo">K<span>-</span>BAR</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#por-que">¿Por qué K-BAR?</a></li>
+      <ul class="links" id="navLinks">
+        <li><a href="#porque">¿Por qué K-BAR?</a></li>
         <li><a href="#eventos">Eventos</a></li>
         <li><a href="#menu">Menú</a></li>
         <li><a href="#paquetes">Paquetes</a></li>
-        <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <a href="#contacto" class="btn btn-primary">Reservar</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <a href="#contacto" class="btn btn-rosa">Reservar</a>
+      <button class="menu-btn" id="menuToggle" aria-expanded="false">Menú</button>
     </div>
+    <div class="toldo" aria-hidden="true"></div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="container hero-grid">
-      <div class="reveal">
-        <span class="badge">🎉 El snack bar que tu evento necesita</span>
-        <h1>Llevamos la <span class="grad">fiesta</span> en cuatro ruedas</h1>
+  <header class="portada">
+    <div class="caja">
+      <div>
+        <span class="chip">El snack bar que tu evento necesita</span>
+        <h1 class="gorda">Llevamos la <span class="r">fiesta</span> en <span class="m">cuatro ruedas</span></h1>
         <p>K-BAR es el carrito de snacks que convierte cualquier ocasión en un momento inolvidable. Botanas, dulces y bebidas listos para servir donde tú quieras.</p>
-        <div class="hero-cta">
-          <a href="#contacto" class="btn btn-primary">Cotiza tu evento →</a>
-          <a href="#menu" class="btn btn-outline">Ver menú</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>+500</strong><span>Eventos realizados</span></div>
-          <div><strong>+30</strong><span>Snacks diferentes</span></div>
-          <div><strong>100%</strong><span>Sonrisas garantizadas</span></div>
+        <div class="acciones"><a href="#contacto" class="btn btn-rosa">Cotiza tu evento</a><a href="#menu" class="btn btn-blanco">Ver menú</a></div>
+        <div class="cifras">
+          <div><b>+500</b><span>eventos</span></div>
+          <div><b>+30</b><span>snacks distintos</span></div>
+          <div><b>100%</b><span>sonrisas</span></div>
         </div>
       </div>
-      <div class="hero-visual reveal">
-        <div class="cart-blob"><span class="cart-emoji">🛒</span></div>
-        <div class="float f1">🍿</div>
-        <div class="float f2">🍭</div>
-        <div class="float f3">🌮</div>
-        <div class="float f4">🥤</div>
+      <div class="escena">
+        <svg class="carrito" viewBox="0 0 480 440" role="img" aria-label="Carrito de snacks K-BAR con toldo de rayas, palomitas y algodón de azúcar">
+          <ellipse cx="240" cy="418" rx="170" ry="14" fill="#22103d" opacity=".12"/>
+          <!-- algodón de azúcar y palomitas -->
+          <rect x="118" y="96" width="6" height="70" fill="#22103d"/><circle cx="121" cy="84" r="34" fill="#ff8cc6" stroke="#22103d" stroke-width="4"/><circle cx="104" cy="74" r="16" fill="#ffb3d9"/>
+          <path d="M330 100h60l-10 70h-40z" fill="#fff" stroke="#22103d" stroke-width="4"/><path d="M340 100l4 70M360 100v70M380 100l-4 70" stroke="#ff2e88" stroke-width="7"/>
+          <circle cx="338" cy="94" r="13" fill="#fff3c4" stroke="#22103d" stroke-width="3"/><circle cx="360" cy="86" r="15" fill="#fff3c4" stroke="#22103d" stroke-width="3"/><circle cx="382" cy="94" r="13" fill="#fff3c4" stroke="#22103d" stroke-width="3"/>
+          <!-- toldo -->
+          <path d="M60 150 Q240 110 420 150 L420 190 H60z" fill="#ff2e88" stroke="#22103d" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M60 190 h45 a22 22 0 0 1 -45 0z M150 190 h45 a22 22 0 0 1 -45 0z M240 190 h45 a22 22 0 0 1 -45 0z M330 190 h45 a22 22 0 0 1 -45 0z" fill="#fff7ec" stroke="#22103d" stroke-width="4"/>
+          <path d="M105 190 h45 a22 22 0 0 1 -45 0z M195 190 h45 a22 22 0 0 1 -45 0z M285 190 h45 a22 22 0 0 1 -45 0z M375 190 h45 a22 22 0 0 1 -45 0z" fill="#ff2e88" stroke="#22103d" stroke-width="4"/>
+          <!-- postes y mostrador -->
+          <rect x="82" y="200" width="10" height="70" fill="#22103d"/><rect x="388" y="200" width="10" height="70" fill="#22103d"/>
+          <rect x="60" y="266" width="360" height="110" rx="22" fill="#5b21d6" stroke="#22103d" stroke-width="5"/>
+          <rect x="56" y="258" width="368" height="20" rx="10" fill="#ffd23f" stroke="#22103d" stroke-width="4"/>
+          <text x="240" y="345" text-anchor="middle" font-family="Bagel Fat One, Nunito, sans-serif" font-size="58" fill="#fff7ec">K-BAR</text>
+          <circle cx="100" cy="300" r="8" fill="#22c3ee"/><circle cx="380" cy="300" r="8" fill="#3ddc97"/>
+          <!-- ruedas -->
+          <circle cx="130" cy="384" r="30" fill="#fff7ec" stroke="#22103d" stroke-width="6"/><circle cx="130" cy="384" r="9" fill="#ff2e88"/>
+          <circle cx="350" cy="384" r="30" fill="#fff7ec" stroke="#22103d" stroke-width="6"/><circle cx="350" cy="384" r="9" fill="#ff2e88"/>
+        </svg>
+        <span class="burbuja b1">¡Palomitas!</span>
+        <span class="burbuja b2">Esquites</span>
       </div>
     </div>
   </header>
 
-  <!-- Marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>🍿 PALOMITAS</span><span>★</span><span>🍬 DULCES</span><span>★</span><span>🌽 ESQUITES</span><span>★</span><span>🥤 BEBIDAS</span><span>★</span><span>🍩 POSTRES</span><span>★</span><span>🥨 BOTANAS</span><span>★</span>
-      <span>🍿 PALOMITAS</span><span>★</span><span>🍬 DULCES</span><span>★</span><span>🌽 ESQUITES</span><span>★</span><span>🥤 BEBIDAS</span><span>★</span><span>🍩 POSTRES</span><span>★</span><span>🥨 BOTANAS</span><span>★</span>
-    </div>
-  </div>
+  <div class="cinta" aria-hidden="true"><div><span>Palomitas</span><span>Dulces</span><span>Esquites</span><span>Bebidas</span><span>Postres</span><span>Botanas</span><span>Palomitas</span><span>Dulces</span><span>Esquites</span><span>Bebidas</span><span>Postres</span><span>Botanas</span></div></div>
 
-  <!-- Por qué -->
-  <section id="por-que">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">¿Por qué K-BAR?</span>
-        <h2>Más que snacks, una experiencia</h2>
-        <p>Nos encargamos de todo para que tú solo disfrutes con tus invitados.</p>
-      </div>
-      <div class="grid grid-4">
-        <div class="card reveal"><div class="icon bg-pink">🎨</div><h3>Diseño llamativo</h3><p>Un carrito que se convierte en el centro de atención de tu evento.</p></div>
-        <div class="card reveal"><div class="icon bg-orange">🚚</div><h3>Llegamos a ti</h3><p>Montaje y desmontaje incluidos, sin que te preocupes por nada.</p></div>
-        <div class="card reveal"><div class="icon bg-yellow">✨</div><h3>Personalizable</h3><p>Adaptamos colores, menú y decoración a la temática de tu evento.</p></div>
-        <div class="card reveal"><div class="icon bg-purple">🙌</div><h3>Staff amigable</h3><p>Personal atento que atiende a tus invitados con la mejor actitud.</p></div>
+  <section id="porque">
+    <div class="caja">
+      <div class="cabeza"><small>¿Por qué K-BAR?</small><h2 class="gorda">Más que snacks, una experiencia</h2><p>Nos encargamos de todo para que tú solo disfrutes con tus invitados.</p></div>
+      <div class="ventajas">
+        <div class="ventaja"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22103d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><h3>Diseño llamativo</h3><p>Un carrito que se vuelve el centro de atención de tu evento.</p></div>
+        <div class="ventaja"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22103d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Llegamos a ti</h3><p>Montaje y desmontaje incluidos, sin que te preocupes por nada.</p></div>
+        <div class="ventaja"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22103d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.5-.8 1.5-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.5 1.6-1.5H16a6 6 0 0 0 6-6C22 6 17.5 2 12 2z"/></svg></div><h3>Personalizable</h3><p>Colores, menú y decoración según la temática de tu evento.</p></div>
+        <div class="ventaja"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#22103d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h3>Staff amigable</h3><p>Personal atento que atiende a tus invitados con la mejor actitud.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Eventos -->
-  <section id="eventos" class="events">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Para cualquier ocasión</span>
-        <h2>¿Tienes un evento? Nosotros llevamos el sabor</h2>
-        <p>Desde fiestas pequeñas hasta grandes celebraciones.</p>
-      </div>
-      <div class="grid grid-4">
-        <div class="event e1 reveal"><span class="big">💍</span><h3>Bodas</h3><p>Un detalle dulce que tus invitados recordarán.</p></div>
-        <div class="event e2 reveal"><span class="big">🎂</span><h3>Cumpleaños</h3><p>Diversión para chicos y grandes.</p></div>
-        <div class="event e3 reveal"><span class="big">💼</span><h3>Corporativos</h3><p>Activaciones de marca y eventos de empresa.</p></div>
-        <div class="event e4 reveal"><span class="big">🎓</span><h3>Escolares</h3><p>Graduaciones, kermeses y festivales.</p></div>
+  <section id="eventos" class="eventos">
+    <div class="caja">
+      <div class="cabeza"><small>Para cualquier ocasión</small><h2 class="gorda">¿Tienes un evento? Nosotros llevamos el sabor</h2><p>Desde fiestas pequeñas hasta grandes celebraciones.</p></div>
+      <div class="tipos">
+        <div class="tipo"><i></i><b>Bodas</b><span>Un detalle dulce que tus invitados van a recordar.</span></div>
+        <div class="tipo"><i></i><b>Cumpleaños</b><span>Diversión para chicos y grandes.</span></div>
+        <div class="tipo"><i></i><b>Empresas</b><span>Activaciones de marca y eventos de trabajo.</span></div>
+        <div class="tipo"><i></i><b>Escuelas</b><span>Graduaciones, kermeses y festivales.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Menú -->
   <section id="menu">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Nuestro menú</span>
-        <h2>Antojos para todos los gustos</h2>
-        <p>Una selección variada de snacks dulces y salados. ¡Arma tu combinación favorita!</p>
-      </div>
+    <div class="caja">
+      <div class="cabeza"><small>Nuestro menú</small><h2 class="gorda">Antojos para todos los gustos</h2><p>Snacks dulces y salados. Arma tu combinación favorita.</p></div>
       <div class="menu-grid">
-        <div class="menu-item reveal"><div>🍿</div><strong>Palomitas</strong></div>
-        <div class="menu-item reveal"><div>🍭</div><strong>Dulces</strong></div>
-        <div class="menu-item reveal"><div>🌽</div><strong>Esquites</strong></div>
-        <div class="menu-item reveal"><div>🥨</div><strong>Botanas</strong></div>
-        <div class="menu-item reveal"><div>🍩</div><strong>Postres</strong></div>
-        <div class="menu-item reveal"><div>🥤</div><strong>Bebidas</strong></div>
+        <div class="antojo"><div class="plato" style="background:#fff3c4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 18h24l-3 24H15z" fill="#fff" stroke="#22103d" stroke-width="2.5"/><path d="M18 18l1 24M24 18v24M30 18l-1 24" stroke="#ff2e88" stroke-width="3"/><circle cx="16" cy="15" r="5" fill="#fff7ec" stroke="#22103d" stroke-width="2"/><circle cx="24" cy="12" r="6" fill="#fff7ec" stroke="#22103d" stroke-width="2"/><circle cx="32" cy="15" r="5" fill="#fff7ec" stroke="#22103d" stroke-width="2"/></svg></div><b>Palomitas</b></div>
+        <div class="antojo"><div class="plato" style="background:#ffe1ef"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="20" r="12" fill="#ff8cc6" stroke="#22103d" stroke-width="2.5"/><path d="M24 20l7-7M24 20l-8 6" stroke="#fff" stroke-width="3"/><rect x="22.5" y="32" width="3" height="12" fill="#22103d"/></svg></div><b>Dulces</b></div>
+        <div class="antojo"><div class="plato" style="background:#dcfaeb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22h28a14 14 0 0 1-28 0z" fill="#fff" stroke="#22103d" stroke-width="2.5"/><circle cx="18" cy="19" r="3" fill="#ffd23f"/><circle cx="24" cy="17" r="3" fill="#ffd23f"/><circle cx="30" cy="19" r="3" fill="#ffd23f"/><circle cx="21" cy="14" r="3" fill="#ffd23f"/><circle cx="27" cy="13" r="3" fill="#ffd23f"/></svg></div><b>Esquites</b></div>
+        <div class="antojo"><div class="plato" style="background:#dff6fd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 12h20l-3 30H17z" fill="#22c3ee" stroke="#22103d" stroke-width="2.5"/><path d="M26 12l4-8" stroke="#22103d" stroke-width="2.5"/><path d="M15 20h18" stroke="#fff" stroke-width="2.5"/></svg></div><b>Bebidas</b></div>
+        <div class="antojo"><div class="plato" style="background:#efe5ff"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#ff8cc6" stroke="#22103d" stroke-width="2.5"/><circle cx="24" cy="24" r="5" fill="#efe5ff" stroke="#22103d" stroke-width="2.5"/><path d="M15 18l2 1M31 16l-2 2M32 29l-2-1M17 31l2-2" stroke="#fff" stroke-width="2.5"/></svg></div><b>Postres</b></div>
+        <div class="antojo"><div class="plato" style="background:#ffe8d6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24v26H12z" fill="#ffd23f" stroke="#22103d" stroke-width="2.5"/><path d="M12 14l4-6h16l4 6" fill="#ff2e88" stroke="#22103d" stroke-width="2.5"/><circle cx="24" cy="27" r="6" fill="#fff" stroke="#22103d" stroke-width="2"/></svg></div><b>Botanas</b></div>
       </div>
     </div>
   </section>
 
-  <!-- Cómo funciona -->
-  <section style="padding-top: 0;">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Así de fácil</span>
-        <h2>Reserva en 3 pasos</h2>
-      </div>
-      <div class="grid grid-3 steps">
-        <div class="step reveal"><div class="card"><h3>Cuéntanos tu idea</h3><p>Envíanos la fecha, el lugar y el tipo de evento.</p></div></div>
-        <div class="step reveal"><div class="card"><h3>Elige tu paquete</h3><p>Te ayudamos a escoger el menú ideal para tus invitados.</p></div></div>
-        <div class="step reveal"><div class="card"><h3>¡A disfrutar!</h3><p>Llegamos, montamos y servimos. Tú solo diviértete.</p></div></div>
+  <section style="padding-top: 20px;">
+    <div class="caja">
+      <div class="cabeza"><small>Así de fácil</small><h2 class="gorda">Reserva en 3 pasos</h2></div>
+      <div class="pasos">
+        <div class="paso"><h3>Cuéntanos tu idea</h3><p>Mándanos la fecha, el lugar y el tipo de evento.</p></div>
+        <div class="paso"><h3>Elige tu paquete</h3><p>Te ayudamos a escoger el menú ideal para tus invitados.</p></div>
+        <div class="paso"><h3>A disfrutar</h3><p>Llegamos, montamos y servimos. Tú solo diviértete.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Paquetes -->
-  <section id="paquetes" style="padding-top: 0;">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Paquetes</span>
-        <h2>Elige el tamaño de tu fiesta</h2>
-        <p>Opciones flexibles que se adaptan a tu evento.</p>
-      </div>
-      <div class="grid grid-3">
-        <div class="card plan reveal">
-          <h3>Básico</h3>
-          <p class="tag">Ideal para reuniones pequeñas</p>
-          <ul><li>Carrito K-BAR</li><li>3 tipos de snacks</li><li>1 persona de staff</li><li>Montaje incluido</li></ul>
-          <a href="#contacto" class="btn btn-outline">Cotizar</a>
-        </div>
-        <div class="card plan featured reveal">
-          <span class="ribbon">⭐ Más popular</span>
-          <h3>Fiesta</h3>
-          <p class="tag">Perfecto para celebraciones</p>
-          <ul><li>Carrito K-BAR decorado</li><li>5 tipos de snacks</li><li>Bebidas incluidas</li><li>2 personas de staff</li><li>Montaje y desmontaje</li></ul>
-          <a href="#contacto" class="btn btn-primary">Cotizar</a>
-        </div>
-        <div class="card plan reveal">
-          <h3>Premium</h3>
-          <p class="tag">La experiencia completa</p>
-          <ul><li>Diseño personalizado</li><li>Menú ilimitado</li><li>Bebidas y postres</li><li>Staff completo</li><li>Branding de tu marca</li></ul>
-          <a href="#contacto" class="btn btn-outline">Cotizar</a>
-        </div>
+  <section id="paquetes" style="padding-top: 40px;">
+    <div class="caja">
+      <div class="cabeza"><small>Paquetes</small><h2 class="gorda">Elige el tamaño de tu fiesta</h2><p>Opciones flexibles que se adaptan a tu evento.</p></div>
+      <div class="paquetes">
+        <div class="paquete"><h3>Básico</h3><div class="sub">Para reuniones pequeñas</div><ul><li>Carrito K-BAR</li><li>3 tipos de snacks</li><li>1 persona de staff</li><li>Montaje incluido</li></ul><a href="#contacto" class="btn btn-blanco">Cotizar</a></div>
+        <div class="paquete estrella"><span class="tag">El más pedido</span><h3>Fiesta</h3><div class="sub">Perfecto para celebraciones</div><ul><li>Carrito K-BAR decorado</li><li>5 tipos de snacks</li><li>Bebidas incluidas</li><li>2 personas de staff</li><li>Montaje y desmontaje</li></ul><a href="#contacto" class="btn">Cotizar</a></div>
+        <div class="paquete"><h3>Premium</h3><div class="sub">La experiencia completa</div><ul><li>Diseño personalizado</li><li>Menú ilimitado</li><li>Bebidas y postres</li><li>Staff completo</li><li>Branding de tu marca</li></ul><a href="#contacto" class="btn btn-rosa">Cotizar</a></div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonios -->
-  <section style="padding-top: 0;">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Testimonios</span>
-        <h2>Lo que dicen nuestros clientes</h2>
-      </div>
-      <div class="grid grid-3">
-        <div class="card testimonial reveal">
-          <div class="stars">★★★★★</div>
-          <p>"El carrito fue el éxito de la fiesta. ¡Todos querían tomarse fotos con él!"</p>
-          <div class="who"><div class="avatar bg-pink">😊</div><div><strong>Cliente feliz</strong><span>Cumpleaños</span></div></div>
-        </div>
-        <div class="card testimonial reveal">
-          <div class="stars">★★★★★</div>
-          <p>"Súper puntuales y atentos. Los invitados de la boda quedaron encantados."</p>
-          <div class="who"><div class="avatar bg-orange">💕</div><div><strong>Pareja de novios</strong><span>Boda</span></div></div>
-        </div>
-        <div class="card testimonial reveal">
-          <div class="stars">★★★★★</div>
-          <p>"Perfecto para nuestro evento de empresa. Sin duda los volveremos a contratar."</p>
-          <div class="who"><div class="avatar bg-purple">🏢</div><div><strong>Equipo corporativo</strong><span>Evento de empresa</span></div></div>
-        </div>
+  <section style="padding-top: 20px;">
+    <div class="caja">
+      <div class="cabeza"><small>Testimonios</small><h2 class="gorda">Lo que dicen nuestros clientes</h2></div>
+      <div class="opiniones">
+        <div class="opinion"><div class="estrellas">★★★★★</div><p>“El carrito fue el éxito de la fiesta. Todos querían tomarse fotos con él.”</p><span>Cumpleaños</span></div>
+        <div class="opinion"><div class="estrellas">★★★★★</div><p>“Súper puntuales y atentos. Los invitados de la boda quedaron encantados.”</p><span>Boda</span></div>
+        <div class="opinion"><div class="estrellas">★★★★★</div><p>“Perfecto para nuestro evento de empresa. Sin duda los volvemos a contratar.”</p><span>Evento de empresa</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Contacto -->
-  <section id="contacto" style="padding-top: 0;">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div>
-          <h2>¿Listo para endulzar tu evento?</h2>
-          <p>Escríbenos y recibe una cotización sin compromiso. ¡Las fechas se llenan rápido!</p>
-          <ul class="contact-list">
-            <li>📍 Servicio en tu ciudad y alrededores</li>
-            <li>📞 (000) 000 0000</li>
-            <li>✉️ hola@kbar.com</li>
-          </ul>
-        </div>
-        <form id="contactForm">
-          <input type="text" placeholder="Tu nombre" required>
-          <input type="tel" placeholder="Teléfono o WhatsApp" required>
-          <select required>
-            <option value="" disabled selected>Tipo de evento</option>
-            <option>Boda</option>
-            <option>Cumpleaños</option>
-            <option>Corporativo</option>
-            <option>Escolar</option>
-            <option>Otro</option>
-          </select>
-          <input type="date" aria-label="Fecha del evento">
-          <textarea rows="3" placeholder="Cuéntanos sobre tu evento"></textarea>
-          <button type="submit" class="btn btn-primary">Solicitar cotización 🎉</button>
-          <p class="form-msg" id="formMsg">¡Gracias! Te contactaremos muy pronto.</p>
-        </form>
+  <section id="contacto" class="contacto">
+    <div class="caja">
+      <div>
+        <h2 class="gorda">¿Listo para endulzar tu evento?</h2>
+        <p>Escríbenos y recibe una cotización sin compromiso. Las fechas se llenan rápido.</p>
+        <ul><li>Servicio en tu ciudad y alrededores</li><li>(000) 000 0000</li><li>hola@kbar.com</li></ul>
       </div>
+      <form id="contactForm">
+        <input type="text" placeholder="Tu nombre" aria-label="Tu nombre" required>
+        <input type="tel" placeholder="Teléfono o WhatsApp" aria-label="Teléfono o WhatsApp" required>
+        <select required aria-label="Tipo de evento"><option value="" disabled selected>Tipo de evento</option><option>Boda</option><option>Cumpleaños</option><option>Empresa</option><option>Escuela</option><option>Otro</option></select>
+        <input type="date" aria-label="Fecha del evento">
+        <textarea rows="3" placeholder="Cuéntanos sobre tu evento" aria-label="Cuéntanos sobre tu evento"></textarea>
+        <button type="submit" class="btn btn-rosa">Solicitar cotización</button>
+        <p id="formMsg">Gracias. Te contactamos muy pronto.</p>
+      </form>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <div class="container">
-      <a href="#" class="logo">K<span style="color: var(--pink)">-</span>BAR</a>
-      <p>Snacks sobre ruedas para cualquier ocasión.</p>
-      <div class="socials">
-        <a href="#" aria-label="Instagram">📸</a>
-        <a href="#" aria-label="Facebook">👍</a>
-        <a href="#" aria-label="TikTok">🎵</a>
-      </div>
-      <p style="font-size: .85rem;">© 2026 K-BAR. Todos los derechos reservados.</p>
-    </div>
+    <a href="#" class="logo">K<span>-</span>BAR</a>
+    <p>Snacks sobre ruedas para cualquier ocasión</p>
+    <p style="font-size: .85rem; margin-top: 14px;">© 2026 K-BAR. Todos los derechos reservados.</p>
   </footer>
 
-  <a href="#contacto" class="whatsapp" aria-label="Contactar por WhatsApp">💬</a>
+  <a href="#contacto" class="wa" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
 
   <script>
-    // Menú móvil
     const toggle = document.getElementById('menuToggle');
     const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
-
-    // Formulario (demo)
-    document.getElementById('contactForm').addEventListener('submit', e => {
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', links.classList.toggle('open')));
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => links.classList.remove('open')));
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('formMsg').style.display = 'block';
       e.target.reset();
